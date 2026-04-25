@@ -79,3 +79,6 @@ Edit `cases.json` to add or update cases. Each case should include:
 - `cases.json`: case definitions and suspects
 - `templates/index.html`: web interface
 - `.env`: environment variables (not committed)
+
+## Youtube
+https://youtu.be/V6848pzI6zg
