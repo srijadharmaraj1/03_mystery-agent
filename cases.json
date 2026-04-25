@@ -1,0 +1,42 @@
+{
+  "museum_theft": {
+    "title": "Museum Artifact Theft",
+    "suspects": {
+      "Anna": "seen in gallery at 9 PM",
+      "Raj": "outside city (GPS verified)",
+      "Mira": "no alibi recorded",
+      "Karan": "camera glitch near him",
+      "Sneha": "found fingerprints on display case"
+    }
+  },
+  "bank_heist": {
+    "title": "Bank Night Heist",
+    "suspects": {
+      "Leo": "seen near ATM",
+      "Maya": "working late shift",
+      "Ishaan": "no entry logs",
+      "Ravi": "security badge used",
+      "Priya": "cash drawer opened by unknown badge"
+    }
+  },
+  "gallery_intrusion": {
+    "title": "Gallery After-Hours Break In",
+    "suspects": {
+      "Zoe": "security guard on break",
+      "Omar": "working on installation",
+      "Devika": "maintenance staff with key access",
+      "Nikhil": "security feed lag",
+      "Tara": "claimed false alarm from corridor"
+    }
+  },
+  "harbor_smuggling": {
+    "title": "Harbor Smuggling Ring",
+    "suspects": {
+      "Ayaan": "ship crew member with late-night access",
+      "Leela": "customs inspector who missed a scan",
+      "Cyrus": "night watch operator near loading dock",
+      "Jaya": "boarding pass torn and discarded",
+      "Sanjay": "wheelhouse personnel with suspicious schedule"
+    }
+  }
+}

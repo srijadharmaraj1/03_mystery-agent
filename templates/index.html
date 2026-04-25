@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detective Agent</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0f19;
+      color: white;
+      display: flex;
+      height: 100vh;
+    }
+
+    .left {
+      width: 30%;
+      padding: 20px;
+      border-right: 1px solid #222;
+    }
+
+    .right {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #4f7cff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .box {
+      margin: 8px 0;
+      padding: 10px;
+      background: #161b2e;
+      border-radius: 6px;
+    }
+
+    .think { border-left: 4px solid yellow; }
+    .tool { border-left: 4px solid cyan; }
+    .llm { border-left: 4px solid magenta; }
+    .final { border-left: 4px solid lime; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+<div class="left">
+  <h2>🕵️ Detective Agent</h2>
+
+  <select id="case">
+    {% for k,v in cases.items() %}
+      <option value="{{k}}">{{v.title}}</option>
+    {% endfor %}
+  </select>
+
+  <input id="q" placeholder="Ask..." />
+  <button onclick="run()" id="btn">Run</button>
+</div>
+
+<div class="right" id="log">
+  <h3>Logs</h3>
+</div>
+
+<script>
+
+let source = null;
+
+function add(text, cls) {
+  const div = document.createElement("div");
+  div.className = "box " + cls;
+  div.innerText = text;
+  document.getElementById("log").appendChild(div);
+}
+
+function run() {
+
+  const q = document.getElementById("q").value;
+  const c = document.getElementById("case").value;
+
+  const btn = document.getElementById("btn");
+  btn.disabled = true;
+
+  // ❌ CLOSE OLD STREAM (FIX FOR YOUR BUG)
+  if (source) source.close();
+
+  document.getElementById("log").innerHTML = "<h3>Logs</h3>";
+
+  source = new EventSource(`/stream?q=${encodeURIComponent(q)}&case=${encodeURIComponent(c)}`);
+
+  source.onerror = () => {
+    add("⚠️ Stream error. Check your query or refresh the page.", "tool");
+    source.close();
+    btn.disabled = false;
+  };
+
+  source.onmessage = (event) => {
+
+    const data = JSON.parse(event.data);
+
+    if (data.type === "thinking") {
+      add("🧠 " + data.text, "think");
+    }
+
+    if (data.type === "llm") {
+      add(`💬 LLM ${data.action}: ${data.text || "(no thought)"}`, "llm");
+    }
+
+    if (data.type === "tool") {
+      add("🔧 " + data.name + ": " + JSON.stringify(data.output), "tool");
+    }
+
+    if (data.type === "final") {
+      add("🎯 FINAL: " + data.answer, "final");
+
+      source.close();
+      btn.disabled = false;
+    }
+  };
+}
+
+</script>
+
+</body>
+</html>
